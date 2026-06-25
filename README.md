@@ -20,6 +20,22 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Design References
+
+Before building the experience explorer, these real-world interfaces informed layout, filtering, and card design. Each emphasizes a clean discovery UI with imagery-led cards, search, and filter controls — the core patterns this app needs.
+
+### 1. [Airbnb Experiences](https://www.airbnb.com/s/experiences)
+
+Large photo cards in a responsive grid, with price and rating surfaced at a glance. Category chips and a compact search bar sit above the results. The save/heart interaction on each card is a direct reference for the favorites toggle.
+
+### 2. [GetYourGuide](https://www.getyourguide.com/)
+
+Destination and activity search with stacked filters (category, location, date) that narrow results without leaving the page. A strong model for the `/experiences` explorer: a top filter bar, pre-filled inputs from URL params, and shareable filtered URLs.
+
+### 3. [Viator](https://www.viator.com/)
+
+Experience listings with clear metadata (rating, price, destination) on every card. The left-sidebar filter panel for category and location is a useful pattern for grouping search, category, and destination filters alongside the card grid.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
