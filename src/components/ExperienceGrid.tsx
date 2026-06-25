@@ -3,12 +3,16 @@ import { ExperienceCard } from "@/components/ExperienceCard";
 
 interface ExperienceGridProps {
   experiences: Experience[];
+  isFavorite: (id: string) => boolean;
+  onToggleFavorite: (id: string) => void;
   emptyMessage?: string;
 }
 
 export function ExperienceGrid({
   experiences,
-  emptyMessage = "No experiences found.",
+  isFavorite,
+  onToggleFavorite,
+  emptyMessage = "No results found",
 }: ExperienceGridProps) {
   if (experiences.length === 0) {
     return (
@@ -21,7 +25,12 @@ export function ExperienceGrid({
   return (
     <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
       {experiences.map((experience) => (
-        <ExperienceCard key={experience.id} experience={experience} />
+        <ExperienceCard
+          key={experience.id}
+          experience={experience}
+          isFavorite={isFavorite(experience.id)}
+          onToggleFavorite={onToggleFavorite}
+        />
       ))}
     </div>
   );

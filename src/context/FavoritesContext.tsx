@@ -1,51 +1,28 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, type ReactNode } from "react";
+import { useFavoritesState } from "@/hooks/useFavoritesState";
+import type { FavoritesHandlers } from "@/types/favorites";
 
-interface FavoritesContextValue {
-  favorites: string[];
-  toggleFavorite: (id: string) => void;
-  isFavorite: (id: string) => boolean;
-}
-
-const FavoritesContext = createContext<FavoritesContextValue | null>(null);
+const FavoritesContext = createContext<FavoritesHandlers | null>(null);
 
 export function FavoritesProvider({ children }: { children: ReactNode }) {
-  const [favorites, setFavorites] = useState<string[]>([]);
-
-  const toggleFavorite = useCallback((id: string) => {
-    setFavorites((current) =>
-      current.includes(id)
-        ? current.filter((favoriteId) => favoriteId !== id)
-        : [...current, id],
-    );
-  }, []);
-
-  const isFavorite = useCallback(
-    (id: string) => favorites.includes(id),
-    [favorites],
-  );
-
-  const value = useMemo(
-    () => ({ favorites, toggleFavorite, isFavorite }),
-    [favorites, toggleFavorite, isFavorite],
-  );
+  const { favorites, toggleFavorite, isFavorite } = useFavoritesState();
 
   return (
-    <FavoritesContext.Provider value={value}>
+    <FavoritesContext.Provider
+      value={{
+        favorites,
+        isFavorite,
+        onToggleFavorite: toggleFavorite,
+      }}
+    >
       {children}
     </FavoritesContext.Provider>
   );
 }
 
-export function useFavorites() {
+export function useFavorites(): FavoritesHandlers {
   const context = useContext(FavoritesContext);
 
   if (!context) {

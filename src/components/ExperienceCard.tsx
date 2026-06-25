@@ -5,9 +5,15 @@ import { FavoriteButton } from "@/components/FavoriteButton";
 
 interface ExperienceCardProps {
   experience: Experience;
+  isFavorite: boolean;
+  onToggleFavorite: (id: string) => void;
 }
 
-export function ExperienceCard({ experience }: ExperienceCardProps) {
+export function ExperienceCard({
+  experience,
+  isFavorite,
+  onToggleFavorite,
+}: ExperienceCardProps) {
   return (
     <article className="group overflow-hidden rounded-2xl border border-stone-200 bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <Link href={`/experiences/${experience.id}`} className="block">
@@ -20,7 +26,10 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
             className="object-cover transition duration-300 group-hover:scale-105"
           />
           <div className="absolute right-3 top-3">
-            <FavoriteButton experienceId={experience.id} />
+            <FavoriteButton
+              isFavorite={isFavorite}
+              onToggle={() => onToggleFavorite(experience.id)}
+            />
           </div>
           <span className="absolute bottom-3 left-3 rounded-full bg-surface/90 px-3 py-1 text-xs font-medium text-foreground-muted">
             {experience.category}

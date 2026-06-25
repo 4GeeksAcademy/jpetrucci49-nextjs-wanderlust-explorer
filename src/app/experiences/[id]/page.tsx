@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FavoriteButton } from "@/components/FavoriteButton";
+import { ExperienceDetailFavorite } from "@/components/ExperienceDetailFavorite";
+import { ExperienceDetailTitle } from "@/components/ExperienceDetailTitle";
 import { getExperienceById } from "@/lib/experiences";
 
 interface ExperienceDetailPageProps {
@@ -19,15 +20,17 @@ export default async function ExperienceDetailPage({
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <Link
-        href="/experiences"
-        className="mb-6 inline-flex text-sm font-medium text-teal-700 hover:text-teal-800"
-      >
-        ← Back to explorer
-      </Link>
+    <>
+      <ExperienceDetailTitle title={experience.title} />
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+        <Link
+          href="/experiences"
+          className="mb-6 inline-flex text-sm font-medium text-teal-700 hover:text-teal-800"
+        >
+          ← Back to explorer
+        </Link>
 
-      <article className="overflow-hidden rounded-3xl border border-stone-200 bg-surface shadow-sm">
+        <article className="overflow-hidden rounded-3xl border border-stone-200 bg-surface shadow-sm">
         <div className="relative aspect-[16/9] bg-surface-muted">
           <Image
             src={experience.imageUrl}
@@ -38,7 +41,7 @@ export default async function ExperienceDetailPage({
             className="object-cover"
           />
           <div className="absolute right-4 top-4">
-            <FavoriteButton experienceId={experience.id} />
+            <ExperienceDetailFavorite experienceId={experience.id} />
           </div>
         </div>
 
@@ -69,7 +72,8 @@ export default async function ExperienceDetailPage({
             {experience.description}
           </p>
         </div>
-      </article>
-    </div>
+        </article>
+      </div>
+    </>
   );
 }

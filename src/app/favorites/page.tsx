@@ -6,7 +6,7 @@ import { ExperienceGrid } from "@/components/ExperienceGrid";
 import { useFavorites } from "@/context/FavoritesContext";
 
 export default function FavoritesPage() {
-  const { favorites } = useFavorites();
+  const { favorites, isFavorite, onToggleFavorite } = useFavorites();
   const favoriteExperiences = experiences.filter((experience) =>
     favorites.includes(experience.id),
   );
@@ -39,6 +39,8 @@ export default function FavoritesPage() {
       ) : (
         <ExperienceGrid
           experiences={favoriteExperiences}
+          isFavorite={isFavorite}
+          onToggleFavorite={onToggleFavorite}
           emptyMessage="No favorites yet."
         />
       )}

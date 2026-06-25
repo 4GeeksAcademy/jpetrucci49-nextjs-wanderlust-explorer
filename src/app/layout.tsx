@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Header } from "@/components/Header";
+import { Navbar } from "@/components/Navbar";
 import { FavoritesProvider } from "@/context/FavoritesContext";
 import "./globals.css";
 
@@ -32,7 +32,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <FavoritesProvider>
-          <Header />
+          <Navbar />
           <main className="flex-1">{children}</main>
         </FavoritesProvider>
       </body>
